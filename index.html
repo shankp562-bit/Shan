@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HalalNest - Your Comprehensive Islamic Companion</title>
+    <meta name="description" content="Your comprehensive Islamic companion featuring authentic resources, prayer tools, and scholarly guidance in one beautiful platform. Access prayer times, Quran reader, Zakat calculator, and more Islamic tools." />
+    <meta name="author" content="HalalNest" />
+    <meta name="keywords" content="Islamic companion, prayer times, Quran reader, Zakat calculator, Islamic tools, Muslim community, Halal, Islamic guidance" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://postimg.cc/tYgkDjy2" type="image/png">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2D5016" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="HalalNest" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Open Graph meta tags -->
+    <meta property="og:title" content="HalalNest - Your Comprehensive Islamic Companion" />
+    <meta property="og:description" content="Your comprehensive Islamic companion featuring authentic resources, prayer tools, and scholarly guidance in one beautiful platform." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <!-- Twitter Card meta tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@halalnest" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://halalnest.lovable.app" />
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+      import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyARSVmxm4gzHGhKcZywBVFumdb13woov_U",
+        authDomain: "shanmonkp-d58ff.firebaseapp.com",
+        databaseURL: "https://shanmonkp-d58ff-default-rtdb.firebaseio.com",
+        projectId: "shanmonkp-d58ff",
+        storageBucket: "shanmonkp-d58ff.firebasestorage.app",
+        messagingSenderId: "132585193173",
+        appId: "1:132585193173:web:26f5a48ad317136e24ac5c",
+        measurementId: "G-5EEXVY1C7F"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      
+      // Make Firebase available globally
+      window.firebase = {
+        auth: () => ({
+          currentUser: auth.currentUser,
+          signInWithPopup: (provider) => signInWithPopup(auth, provider),
+          signOut: () => signOut(auth),
+          onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
+          GoogleAuthProvider: GoogleAuthProvider
+        })
+      };
+    </script>
+    
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
